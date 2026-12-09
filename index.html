@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
+  <meta name="theme-color" content="#0b0a09" />
+  <link rel="icon" href="./favicon.ico" />
+  <title>武林风云录 · 匪刺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Subtle inline SVG paper fiber filter (zero external texture requests) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="xuanPaperGrain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.78"
+          numOctaves="3"
+          seed="7"
+          stitchTiles="stitch"
+          result="noise"
+        />
+        <feColorMatrix
+          type="matrix"
+          values="0.28 0 0 0 0.56
+                  0 0.25 0 0 0.49
+                  0 0 0.18 0 0.35
+                  0 0 0 0.085 0"
+          in="noise"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <main
+    class="stage"
+    id="stage"
+    data-state="closed"
+    data-mobile-pane="writing"
+    data-ui-hidden="false"
+  >
+    <div class="stage-spotlight" aria-hidden="true"></div>
+
+    <div class="book-scene" id="bookScene">
+      <div class="book-shadow" aria-hidden="true"></div>
+
+      <div class="book-shell" id="bookShell">
+        <!-- ==================== 1. OPEN BOOK SPREAD ==================== -->
+        <div class="book-spread" id="bookSpread" aria-hidden="true">
+          <div class="spread-backing" aria-hidden="true"></div>
+          <div class="page-stack page-stack-left" aria-hidden="true"></div>
+          <div class="page-stack page-stack-right" aria-hidden="true"></div>
+
+          <!-- LEFT PAGE: 卷目与心法区 -->
+          <section class="page page-left" id="pageLeft" aria-label="卷目与心法">
+            <div class="paper-surface">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="paper-frame">
+                <header class="vol-header">
+                  <div class="vol-title-row">
+                    <div class="vol-heading-group">
+                      <span class="vol-index" id="volIndex">卷一</span>
+                      <h2 class="vol-name" id="volName">红尘</h2>
+                    </div>
+                    <div class="vol-inline-actions">
+                      <button
+                        type="button"
+                        class="micro-btn"
+                        id="btnRenameVol"
+                        title="重命名此卷"
+                        aria-label="重命名此卷"
+                      >改名</button>
+                      <button
+                        type="button"
+                        class="micro-btn micro-btn-danger"
+                        id="btnDeleteVol"
+                        title="删去此卷"
+                        aria-label="删去此卷"
+                      >删卷</button>
+                    </div>
+                  </div>
+
+                  <div class="vol-bar-wrap">
+                    <div class="vol-bar" id="volBar" role="tablist" aria-label="分卷列表"></div>
+                    <button
+                      type="button"
+                      class="ink-action-btn ink-action-vol"
+                      id="btnAddVol"
+                    >+ 添新卷</button>
+                  </div>
+                </header>
+
+                <div class="chapter-section">
+                  <div class="section-bar">
+                    <span class="section-label">篇目</span>
+                    <button
+                      type="button"
+                      class="ink-action-btn"
+                      id="btnAddChapter"
+                    >+ 记新篇</button>
+                  </div>
+                  <ul class="chapter-list" id="chapterList" role="list"></ul>
+                </div>
+
+                <div class="marginalia-box">
+                  <div class="marginalia-header">
+                    <label for="marginaliaInput" class="marginalia-title">心法 · 眉批</label>
+                    <span class="marginalia-sub" aria-hidden="true">随笔留墨</span>
+                  </div>
+                  <div class="marginalia-body-wrap">
+                    <textarea
+                      id="marginaliaInput"
+                      class="marginalia-input"
+                      rows="3"
+                      placeholder="一念起灭，落笔于此……"
+                      spellcheck="false"
+                    ></textarea>
+                    <!-- Authentic Cinnabar Xiaozhuan Square Seal 「匪刺」 -->
+                    <div class="seal-mark" role="img" aria-label="朱砂印：匪刺" title="武林第一 · 匪刺">
+                      <svg viewBox="0 0 64 64" class="seal-svg" aria-hidden="true">
+                        <!-- Outer weathered seal border -->
+                        <path
+                          d="M5 6 H59 V58 H5 Z M9 10 V54 H55 V10 Z"
+                          fill-rule="evenodd"
+                          fill="currentColor"
+                        />
+                        <!-- Subtle natural stone-carved chips on border -->
+                        <rect x="28" y="4" width="2.5" height="3" fill="#dfcea8" opacity="0.55" />
+                        <rect x="57" y="38" width="3" height="2.2" fill="#dfcea8" opacity="0.5" />
+                        <rect x="14" y="56" width="2.4" height="3" fill="#dfcea8" opacity="0.5" />
+                        <!-- Right column: 匪 (traditional right-to-left seal order) -->
+                        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter">
+                          <!-- 匚 outer enclosure -->
+                          <path d="M35 15 H51 M36.5 15 V49 H51" />
+                          <!-- 非 inner vertical strokes -->
+                          <path d="M41.5 19 V44 M46.5 19 V44" />
+                          <!-- 非 inner horizontal teeth -->
+                          <path d="M38.2 25 H41.5 M38.2 31.5 H41.5 M38.2 38 H41.5" />
+                          <path d="M46.5 25 H50.2 M46.5 31.5 H50.2 M46.5 38 H50.2" />
+                        </g>
+                        <!-- Left column: 刺 -->
+                        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+                          <!-- 朿 left half -->
+                          <path d="M19.5 15 V49" />
+                          <path d="M13.5 20 H25.5" />
+                          <path d="M14 25.5 H25 V35 H14 Z" />
+                          <path d="M19.5 37 L13.8 46.5 M19.5 37 L25 45.5" />
+                          <!-- 刂 knife radical -->
+                          <path d="M27.8 20 V38" />
+                          <path d="M31.2 15.5 V47.5 H28.4" />
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="gutter-shadow gutter-shadow-left" aria-hidden="true"></div>
+          </section>
+
+          <div class="spine-crease" aria-hidden="true"></div>
+
+          <!-- RIGHT PAGE: 现代横排写作纸 -->
+          <section class="page page-right" id="pageRight" aria-label="正文书写">
+            <div class="paper-surface">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="paper-frame paper-frame-writing">
+                <div class="writing-meta-top">
+                  <button
+                    type="button"
+                    class="meta-vol-link"
+                    id="metaVolLink"
+                    title="翻看卷目与心法"
+                  >
+                    <span id="writingVolTag">卷一 · 红尘</span>
+                  </button>
+                  <span class="meta-page-num" id="writingPageNum">壹 / 壹</span>
+                </div>
+
+                <label for="chapterTitleInput" class="visually-hidden">篇章标题</label>
+                <input
+                  type="text"
+                  id="chapterTitleInput"
+                  class="writing-title"
+                  placeholder="无题"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <div class="writing-divider" aria-hidden="true"></div>
+
+                <label for="chapterBodyInput" class="visually-hidden">正文内容</label>
+                <div class="writing-body-wrap" id="writingBodyWrap">
+                  <textarea
+                    id="chapterBodyInput"
+                    class="writing-body"
+                    placeholder="提笔落墨，记一段江湖冷暖……"
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+
+                <footer class="writing-footer">
+                  <span class="writing-status-group">
+                    <span class="save-indicator" id="saveIndicator" aria-live="polite">墨迹已存</span>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <span class="word-count" id="wordCount">0 字</span>
+                  </span>
+                  <span class="footer-page-folio" id="footerPageFolio">第一卷 · 页一</span>
+                </footer>
+              </div>
+            </div>
+            <div class="gutter-shadow gutter-shadow-right" aria-hidden="true"></div>
+          </section>
+
+          <!-- ==================== 2. 3D PAGE-FLIP OVERLAY LEAF ==================== -->
+          <div class="flip-cast-shadow" id="flipCastShadow" aria-hidden="true"></div>
+          <div class="flip-leaf" id="flipLeaf" aria-hidden="true">
+            <div class="flip-face flip-front">
+              <div class="paper-surface">
+                <div class="paper-grain" aria-hidden="true"></div>
+                <div class="paper-frame flip-preview" id="flipFrontContent"></div>
+              </div>
+              <div class="flip-shade flip-shade-front"></div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="paper-surface">
+                <div class="paper-grain" aria-hidden="true"></div>
+                <div class="paper-frame flip-preview" id="flipBackContent"></div>
+              </div>
+              <div class="flip-shade flip-shade-back"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 3. 3D CLOSED BOOK GEOMETRY ==================== -->
+        <div class="book-block-back" aria-hidden="true"></div>
+
+        <div class="book-spine-3d" aria-hidden="true">
+          <span class="spine-cord spine-cord-1"></span>
+          <span class="spine-cord spine-cord-2"></span>
+          <span class="spine-title-vert">武林风云录</span>
+          <span class="spine-cord spine-cord-3"></span>
+          <span class="spine-cord spine-cord-4"></span>
+        </div>
+
+        <div class="book-foreedge-3d" aria-hidden="true"></div>
+        <div class="book-bottomedge-3d" aria-hidden="true"></div>
+        <div class="book-topedge-3d" aria-hidden="true"></div>
+
+        <!-- Front Cover Leaf (hinges along the left spine axis) -->
+        <div
+          class="cover-leaf"
+          id="coverLeaf"
+          role="button"
+          tabindex="0"
+          aria-label="翻开《武林风云录》"
+        >
+          <div class="cover-face cover-front">
+            <img
+              src="./cover.jpg"
+              alt="《武林风云录》水墨线装封面"
+              class="cover-image"
+              id="coverImage"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <!-- Graceful fallback when cover.jpg is missing -->
+            <div class="cover-fallback" id="coverFallback" aria-hidden="true">
+              <div class="fallback-spine-strip">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="fallback-outer-frame">
+                <div class="fallback-title-slip">
+                  <span class="fallback-title-text">武林风云录</span>
+                </div>
+                <div class="fallback-seal-badge">匪刺</div>
+              </div>
+            </div>
+            <div class="cover-sheen" aria-hidden="true"></div>
+            <div class="cover-bevel" aria-hidden="true"></div>
+          </div>
+
+          <div class="cover-face cover-back" aria-hidden="true">
+            <div class="endpaper">
+              <div class="endpaper-frame">
+                <div class="endpaper-title">武林风云录</div>
+                <div class="endpaper-author">匪刺 题</div>
+              </div>
+            </div>
+            <div class="cover-back-shade"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ultra-subtle dark-gold control bar beneath the book -->
+    <nav class="control-bar" id="controlBar" aria-label="书册翻阅控制">
+      <button type="button" class="ctrl-btn" id="btnPrev">上一页</button>
+      <span class="ctrl-dot" aria-hidden="true">·</span>
+      <button type="button" class="ctrl-btn" id="btnNext">下一页</button>
+      <span class="ctrl-dot" aria-hidden="true">·</span>
+      <button type="button" class="ctrl-btn" id="btnToc">卷目</button>
+      <span class="ctrl-dot" aria-hidden="true">·</span>
+      <button type="button" class="ctrl-btn" id="btnClose">合卷</button>
+      <span class="ctrl-dot" aria-hidden="true">·</span>
+      <button type="button" class="ctrl-btn" id="btnBackup">藏卷</button>
+    </nav>
+  </main>
+
+  <!-- Native Modal Dialog: Input (Add Volume / Rename Volume / Rename Chapter) -->
+  <dialog id="inputDialog" class="antique-dialog" closedby="any" aria-labelledby="inputDialogTitle">
+    <form method="dialog" class="dialog-form" id="inputDialogForm" novalidate>
+      <h1 id="inputDialogTitle" class="dialog-title">添新卷</h1>
+      <p id="inputDialogDesc" class="dialog-desc">取一二雅字，立新卷之名。</p>
+      <label for="dialogTextInput" class="visually-hidden">名称</label>
+      <input
+        type="text"
+        id="dialogTextInput"
+        class="dialog-input"
+        maxlength="24"
+        autocomplete="off"
+        autofocus
+      />
+      <p id="dialogErrorHint" class="dialog-error" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" id="btnCancelInputDialog" class="dialog-btn dialog-btn-ghost">取消</button>
+        <button type="submit" id="btnConfirmInputDialog" value="confirm" class="dialog-btn dialog-btn-gold">落定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal Dialog: Destructive Confirmation -->
+  <dialog id="confirmDialog" class="antique-dialog" closedby="any" aria-labelledby="confirmDialogTitle">
+    <form method="dialog" class="dialog-form">
+      <h1 id="confirmDialogTitle" class="dialog-title">删去此篇</h1>
+      <p id="confirmDialogDesc" class="dialog-desc">删去后墨迹不复存，是否执意抹去？</p>
+      <div class="dialog-actions">
+        <button type="button" id="btnCancelConfirmDialog" class="dialog-btn dialog-btn-ghost" autofocus>留存</button>
+        <button type="submit" value="confirm" id="btnConfirmConfirmDialog" class="dialog-btn dialog-btn-cinnabar">抹去</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal Dialog: Volume Overview (Desktop quick-jump via 「卷目」) -->
+  <dialog id="tocDialog" class="antique-dialog antique-dialog-toc" closedby="any" aria-labelledby="tocDialogTitle">
+    <div class="dialog-form">
+      <div class="toc-dialog-head">
+        <h1 id="tocDialogTitle" class="dialog-title">全书卷目</h1>
+        <button type="button" class="dialog-close-x" id="btnCloseTocDialog" aria-label="关闭卷目">✕</button>
+      </div>
+      <div class="toc-overview-list" id="tocOverviewList"></div>
+      <div class="dialog-actions">
+        <button type="button" class="dialog-btn dialog-btn-gold" id="btnTocAddVol">+ 添新卷</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Minimal Local Backup (「藏卷」) -->
+  <dialog id="backupDialog" class="antique-dialog" closedby="any" aria-labelledby="backupDialogTitle">
+    <div class="dialog-form">
+      <div class="toc-dialog-head">
+        <h1 id="backupDialogTitle" class="dialog-title">藏卷 · 本地备份</h1>
+        <button type="button" class="dialog-close-x" id="btnCloseBackupDialog" aria-label="关闭藏卷">✕</button>
+      </div>
+      <p class="dialog-desc">所有分卷、正文与心法眉批皆存于本机。可随时导出成卷妥善留存，或从备份文件复原。</p>
+      <div class="backup-actions-col">
+        <button type="button" class="backup-row-btn" id="btnExportJson">
+          <span class="backup-row-title">导出藏卷（.json）</span>
+          <span class="backup-row-sub">完整备份，支持日后无损恢复</span>
+        </button>
+        <button type="button" class="backup-row-btn" id="btnExportMd">
+          <span class="backup-row-title">导出书稿（.md）</span>
+          <span class="backup-row-sub">纯文本排印，便于阅读与归档</span>
+        </button>
+        <button type="button" class="backup-row-btn backup-row-import" id="btnImportJson">
+          <span class="backup-row-title">从本地 .json 恢复藏卷</span>
+          <span class="backup-row-sub">读取既有备份文件并覆盖当前书册</span>
+        </button>
+        <input type="file" id="importFileInput" accept=".json,application/json" class="visually-hidden" />
+      </div>
+      <p id="backupStatusMsg" class="backup-status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <!-- Offscreen exact-metric mirror for strict physical page-height pagination -->
+  <div id="paginationMirror" class="pagination-mirror" aria-hidden="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
